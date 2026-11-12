@@ -1,4 +1,4 @@
-<%@ include file="../fragments/navbar.jsp" %>
+<%@ include file="./fragments/navbar.jsp" %>
 
 <!-- ===================== HERO ===================== -->
 <section id="home" class="hero">
@@ -7,7 +7,7 @@
 			<span class="eyebrow">Trusted across Myanmar</span>
 			<h1>Every seat, tracked live. Every ticket, yours to trust.</h1>
 			<p>Compare routes and departure times, pick your exact seat on a
-				real-time map, and travel with transparent pricing — no
+				real-time map, and travel with transparent pricing - no
 				counters, no guesswork.</p>
 			<div class="hero-actions">
 				<a href="#search" class="btn btn-cta">Search buses</a>

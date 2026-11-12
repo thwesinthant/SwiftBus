@@ -10,10 +10,11 @@ public class WebApplicationConfig implements WebMvcConfigurer {
 
 	@Override
 	public void addViewControllers(ViewControllerRegistry registry) {
+
 		// Redirect root to /signin
 		registry.addRedirectViewController("/", "/signin");
 
-		// Map /signin to signin.jsp
+		// Login page
 		registry.addViewController("/signin").setViewName("anonymous/signin");
 
 		// Map /admin/home to admin/home.jsp
@@ -21,5 +22,6 @@ public class WebApplicationConfig implements WebMvcConfigurer {
 
 		// (Optional) Map /member/home to member/home.jsp
 		registry.addViewController("/member/home").setViewName("member/home");
+
 	}
 }

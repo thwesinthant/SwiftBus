@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.tst.swiftbus.expressbusbooking.model.entity.BookedSeat;
 import com.tst.swiftbus.expressbusbooking.model.entity.Booking;
+import com.tst.swiftbus.expressbusbooking.model.entity.BookingPassenger;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSeat;
 import com.tst.swiftbus.expressbusbooking.model.entity.Member;
@@ -34,8 +35,8 @@ public class BookingService {
 	private final SeatService seatService;
 
 	@Transactional
-	public Booking createPendingBooking(String busNo, Integer scheduleId, List<String> selectedSeats, Member member) {
-
+	public Booking createPendingBooking(String busNo, Integer scheduleId, List<String> selectedSeats, Member member,
+			BookingPassenger passenger) {
 		if (selectedSeats == null || selectedSeats.isEmpty()) {
 			throw new IllegalArgumentException("At least one seat must be selected.");
 		}
@@ -99,6 +100,16 @@ public class BookingService {
 
 		booking.setBookedSeats(bookedSeats);
 
+		if (passenger == null || passenger.getTravellerName() == null || passenger.getTravellerName().isBlank()
+				|| passenger.getGender() == null || passenger.getGender().isBlank() || passenger.getNrc() == null
+				|| passenger.getNrc().isBlank() || passenger.getPhone() == null || passenger.getPhone().isBlank()
+				|| passenger.getEmail() == null || passenger.getEmail().isBlank()) {
+			throw new IllegalArgumentException("Complete passenger information is required.");
+		}
+
+		passenger.setBooking(booking);
+		booking.setPassenger(passenger);
+
 		// Cascade persists the booking and its booked-seat records.
 		return bookingRepo.saveAndFlush(booking);
 	}
@@ -140,4 +151,49 @@ public class BookingService {
 
 		return confirmedBooking;
 	}
+
+	@Transactional
+	public Booking cancelPendingBooking(Long bookingId, Member member, String busNo, Integer scheduleId,
+			List<String> selectedSeats) {
+
+		if (member == null || member.getAccount() == null) {
+			throw new IllegalArgumentException("A valid logged-in member is required.");
+		}
+
+		Booking booking = bookingRepo.findById(bookingId)
+				.orElseThrow(() -> new IllegalStateException("Booking was not found."));
+
+		if (booking.getMember() == null || !java.util.Objects.equals(booking.getMember().getId(), member.getId())) {
+			throw new IllegalStateException("You are not allowed to cancel this booking.");
+		}
+
+		if (booking.getStatus() != BookingStatus.PENDING) {
+			throw new IllegalStateException("Only pending bookings can be cancelled.");
+		}
+
+		if (booking.getSchedule() == null
+				|| !java.util.Objects.equals(booking.getSchedule().getScheduleId(), scheduleId)
+				|| booking.getSchedule().getBus() == null
+				|| !java.util.Objects.equals(booking.getSchedule().getBus().getBusNo(), busNo)) {
+			throw new IllegalStateException("Booking details do not match.");
+		}
+
+		// Derive the seat list from the saved booking, not the browser.
+		List<Integer> seatNos = booking.getBookedSeats().stream().filter(seat -> !seat.isCancelled())
+				.map(seat -> seat.getBusSeat().getId().getSeatNo()).distinct().toList();
+
+		if (seatNos.isEmpty()) {
+			throw new IllegalStateException("No active booked seats were found.");
+		}
+
+		booking.setStatus(BookingStatus.CANCELLED);
+
+		Booking cancelledBooking = bookingRepo.saveAndFlush(booking);
+
+		// Release only holds owned by this member for this trip.
+		seatHoldRepo.releaseHolds(busNo, scheduleId, seatNos, member.getAccount().getId());
+
+		return cancelledBooking;
+	}
+
 }

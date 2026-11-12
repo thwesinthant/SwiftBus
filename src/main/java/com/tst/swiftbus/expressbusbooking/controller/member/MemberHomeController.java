@@ -12,7 +12,5 @@
  * 
  * @RequiredArgsConstructor
  * 
- * @RequestMapping("member/home") public class MemberHomeController {
- * 
- * @GetMapping String index(ModelMap model) { return "member/index"; } }
+ * @RequestMapping("member/home") public class MemberHomeController { }
  */

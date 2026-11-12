@@ -1088,7 +1088,7 @@ textarea.form-control {
                                value="<c:out value='${scheduleId}' />">
 
                         <input type="hidden" name="selectedSeats"
-                               value="<c:out value='${fn:join(selectedSeats, \',\')}' />">
+       value="<c:out value='${selectedSeatsString}' />">
 
                         <div class="form-intro">
                             <div class="form-intro-icon">&#10003;</div>

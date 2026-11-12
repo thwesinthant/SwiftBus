@@ -21,7 +21,7 @@ public class LoginSuccessHandler implements AuthenticationSuccessHandler {
 		if (authority.equals("ROLE_ADMIN")) {
 			response.sendRedirect(contextPath + "/admin/home");
 		} else if (authority.equals("ROLE_USER")) {
-			response.sendRedirect(contextPath + "/member/home");
+			response.sendRedirect(contextPath + "/home");
 		} else {
 			response.sendRedirect(contextPath + "/signin?error=unauthorized");
 		}

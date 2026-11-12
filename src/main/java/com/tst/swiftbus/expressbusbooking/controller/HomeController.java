@@ -5,18 +5,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class HomeController {
-	/*
-	 * @GetMapping("/signin") public String showLoginPage() { return "signin"; }
-	 */
-
-	/*
-	 * @GetMapping("/signup") public String testPage() { return "signup"; // Try to
-	 * load login.jsp directly }
-	 */
 
 	@GetMapping("/home")
 	public String showHomePage() {
-		return "home"; // home.jsp or home.html
+		return "home"; // home.jsp
 	}
 
 	@GetMapping("/index")

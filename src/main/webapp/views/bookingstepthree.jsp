@@ -1039,19 +1039,6 @@
 					           name="${_csrf.parameterName}"
 					           value="${_csrf.token}" />
            
-                        <!-- Preserve booking information -->
-                        <input type="hidden"
-                               name="busNo"
-                               value="<c:out value='${result.busNo()}' />">
-
-                        <input type="hidden"
-                               name="scheduleId"
-                               value="<c:out value='${result.scheduleId()}' />">
-
-                        <input type="hidden"
-       name="selectedSeats"
-       value="${fn:join(selectedSeats, ',')}">
-
                         <p class="payment-intro">
                             Choose one payment option to continue.
                         </p>

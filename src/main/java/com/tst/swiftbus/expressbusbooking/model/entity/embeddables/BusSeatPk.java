@@ -1,3 +1,4 @@
+
 package com.tst.swiftbus.expressbusbooking.model.entity.embeddables;
 
 import java.io.Serializable;
@@ -7,9 +8,11 @@ import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 @Data
 @EqualsAndHashCode
+@NoArgsConstructor
 @AllArgsConstructor
 @Embeddable
 public class BusSeatPk implements Serializable {
@@ -21,5 +24,4 @@ public class BusSeatPk implements Serializable {
 
 	@Column(name = "seat_no", nullable = false)
 	private int seatNo;
-
 }

@@ -18,10 +18,10 @@ public class WebSecurityConfig {
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		// Request Authorization
 		http.authorizeHttpRequests(req -> {
-			req.requestMatchers("/", "/signin", "/signup", "/postLogin", "/resources/**").permitAll();
-			req.requestMatchers("/admin/**").hasRole("ADMIN"); // ✅ Spring internally adds "ROLE_"
+			req.requestMatchers("/", "/home", "/signin", "/signup", "/postLogin", "/resources/**").permitAll();
+			req.requestMatchers("/admin/**").hasRole("ADMIN"); // Spring internally adds "ROLE_"
 			req.requestMatchers("/member/**").hasRole("USER");
-			req.anyRequest().authenticated();
+			req.anyRequest().authenticated(); // အထက်မှာ သတ်မှတ်မထားတဲ့ URLအားလုံးကို Loginဝင်ထားသူသာဝင်ခွင့်ပေးတယ်
 		});
 
 		// Login Form Configuration
