@@ -657,7 +657,6 @@
         </section>
 
         <!-- STATISTICS -->
-        <!-- Connect these values to booking statistics from the backend later. -->
         <section class="profile-stats">
 
             <div class="stat-card">
@@ -667,7 +666,7 @@
 
                 <div class="stat-info">
                     <span>Total bookings</span>
-                    <strong>—</strong>
+                    <strong><c:out value="${totalBookings}" default="0" /></strong>
                 </div>
             </div>
 
@@ -678,7 +677,7 @@
 
                 <div class="stat-info">
                     <span>Completed trips</span>
-                    <strong>—</strong>
+                    <strong><c:out value="${completedTrips}" default="0" /></strong>
                 </div>
             </div>
 
@@ -689,7 +688,7 @@
 
                 <div class="stat-info">
                     <span>Upcoming trips</span>
-                    <strong>—</strong>
+                    <strong><c:out value="${upcomingTrips}" default="0" /></strong>
                 </div>
             </div>
 
@@ -733,8 +732,8 @@
                         Back to home
                     </a>
 
-                    <!-- Spring Security logout should use POST when CSRF is enabled. -->
-                    <form action="${root}/logout" method="post">
+                    
+                    <form action="${root}/signout" method="post">
                         <c:if test="${not empty _csrf}">
                             <input type="hidden"
                                    name="${_csrf.parameterName}"

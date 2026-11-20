@@ -1,4 +1,7 @@
+<%@ page contentType="text/html; charset=UTF-8"
+         pageEncoding="UTF-8" %>
 <%@ include file="./fragments/navbar.jsp" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <!-- ===================== HERO ===================== -->
 <section id="home" class="hero">
@@ -271,46 +274,72 @@
 	</div>
 </section>
 
+
 <!-- ===================== TESTIMONIALS ===================== -->
 <section class="section">
-	<div class="wrap">
-		<div class="section-head reveal">
-			<span class="eyebrow">Travellers say</span>
-			<h2>Trusted for the trips that matter</h2>
-		</div>
-		<div class="testi-grid">
-			<div class="card testi-card reveal">
-				<div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-				<p>Booked a Yangon&ndash;Mandalay seat in two minutes and the seat map matched exactly what was on the bus. No more counter guesswork.</p>
-				<div class="testi-person">
-					<span class="testi-avatar">TZ</span>
-					<div>
-						<b>Thet Zin</b><span>Yangon</span>
-					</div>
-				</div>
-			</div>
-			<div class="card testi-card reveal">
-				<div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-				<p>The e-ticket saved me at a crowded terminal — just scanned my phone and walked straight to my seat.</p>
-				<div class="testi-person">
-					<span class="testi-avatar">MH</span>
-					<div>
-						<b>Mi Hlaing</b><span>Mandalay</span>
-					</div>
-				</div>
-			</div>
-			<div class="card testi-card reveal">
-				<div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-				<p>Support answered at midnight when my bus got rescheduled. Rebooked me on the next departure with no extra fee.</p>
-				<div class="testi-person">
-					<span class="testi-avatar">KA</span>
-					<div>
-						<b>Kyaw Aung</b><span>Bagan</span>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="wrap">
+
+        <div class="section-head reveal">
+            <span class="eyebrow">Travellers say</span>
+            <h2>Trusted for the trips that matter</h2>
+        </div>
+
+        <div class="testi-grid">
+
+            <c:forEach items="${approvedTestimonials}"
+                       var="testimonial">
+
+                <div class="card testi-card reveal">
+                    
+						<!-- Rating Stars -->
+						<div class="testi-stars">
+						    <c:forEach var="star" begin="1" end="5">
+						        <c:choose>
+						            <c:when test="${star le testimonial.rating}">
+						                <span>&#9733;</span>
+						            </c:when>
+						            <c:otherwise>
+						                <span style="color: #D1D5DB;">&#9733;</span>
+						            </c:otherwise>
+						        </c:choose>
+						    </c:forEach>
+						</div>
+                    
+
+                    
+                    <p>
+                        <c:out value="${testimonial.comment}" />
+                    </p>
+
+                    
+                    <div class="testi-person">
+
+                        <div class="testi-avatar">
+                            <c:out value="${fn:substring(testimonial.member.name, 0, 1)}" />
+                        </div>
+
+                        <div>
+                            <b>
+                                <c:out value="${testimonial.member.name}" />
+                            </b>
+                            <span>Verified Traveller</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </c:forEach>
+
+            
+            <c:if test="${empty approvedTestimonials}">
+                <p class="testi-empty">
+                    Reviews from our travellers will appear here.
+                </p>
+            </c:if>
+
+        </div>
+    </div>
 </section>
 
 <!-- ===================== CTA BANNER ===================== -->

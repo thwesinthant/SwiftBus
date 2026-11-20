@@ -1,350 +1,400 @@
-<%@ include file="../fragments/navbar.jsp" %>
 
-<!-- BANNER SECTION -->
-<section
-	class="banner h-[90vh] flex flex-col md:flex-row items-center justify-between px-10 py-10 mt-10 text-white">
-	<!-- Left Side -->
-	<div class="md:w-7/12 mb-8 md:mb-0">
-		<h1
-			class="mb-4  shadow shadow-orange text-3xl font-extrabold text-dark  md:text-5xl lg:text-6xl">
-			SwiftBus Express Booking</h1>
-		<p class="text-lg font-normal text-dark lg:text-xl ">Here at
-			Flowbite we focus on markets where technology, innovation, and
-			capital can unlock long-term value and drive economic growth.</p>
-	</div>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="activeMenu" value="dashboard" scope="request" />
 
-	
-	<!-- Right Side Form -->
-	<div class="md:w-4/12  text-white p-6 rounded shadow"
-		style="background: white; color: #002932;">
-		<h4 class="text-xl font-semibold mb-4">Book Your Ticket</h4>
-		<form method="get" action="/bus/search">
-			<div class="grid grid-cols-2 gap-4 mb-4">
-				<div class="relative w-full max-w-sm">
-					<label for="underline_select"
-						class="block mb-1 text-sm font-medium ">From</label>
-					<div class="relative">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftBus | Admin Dashboard</title>
 
-						<select name="startLocation" id="startLocation"
-							class="peer block appearance-none w-full bg-transparent border-0 border-b-2 border-gray-300 py-2.5 pr-8 text-sm focus:border-blue-600 focus:outline-none focus:ring-0"
-							required>
-							<option value="" disabled selected>Select departure</option>
-							<option value="Yangon">Yangon</option>
-							<option value="Mandalay">Mandalay</option>
-						</select>
-						<!-- Custom Arrow -->
-						<div
-							class="pointer-events-none absolute inset-y-0 right-2 flex items-center">
-							<svg class="w-4 h-4 text-gray-400" fill="none"
-								stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg">
-			        <path stroke-linecap="round" stroke-linejoin="round"
-									d="M19 9l-7 7-7-7"></path>
-			      </svg>
-						</div>
-					</div>
-				</div>
+	<link rel="stylesheet"
+	      href="${pageContext.request.contextPath}/css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-				<div class="relative w-full max-w-sm">
-					<label for="endLocation" class="block mb-1 text-sm font-medium">To</label>
-					<div class="relative">
-						<select name="endLocation" id="endLocation"
-							class="peer block appearance-none w-full bg-transparent border-0 border-b-2 border-gray-300 py-2.5 pr-8 text-sm focus:border-blue-600 focus:outline-none focus:ring-0"
-							required>
-							<option value="" disabled selected>Select destination</option>
-							<option value="Yangon">Yangon</option>
-							<option value="Mandalay">Mandalay</option>
-						</select>
+</head>
 
-						<!-- Custom Arrow -->
-						<div
-							class="pointer-events-none absolute inset-y-0 right-2 flex items-center">
-							<svg class="w-4 h-4 text-gray-400" fill="none"
-								stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-								xmlns="http://www.w3.org/2000/svg">
-			        <path stroke-linecap="round" stroke-linejoin="round"
-									d="M19 9l-7 7-7-7"></path>
-			      </svg>
-						</div>
-					</div>
-				</div>
-			</div>
+<body>
 
-			<div class="grid grid-cols-5 gap-4 mb-4  ">
+<!-- ================= SIDEBAR ================= -->
+<jsp:include page="fragments/sidebar.jsp" />
 
-				<!-- Ticket Type -->
-				<div class="col-span-2">
-					<label for="ticketType" class="block mb-2 text-sm font-medium">Ticket
-						Type</label> <select name="ticketType" id="ticketType"
-						class="w-full px-3 py-2.5 border text-sm border-gray-300 rounded">
-						<option value="">Any</option>
-						<option value="AC">AC Seater</option>
-						<option value="VIP">VIP</option>
-						<option value="Sleeper">Sleeper</option>
-					</select>
-				</div>
+<!-- ================= MAIN WRAPPER ================= -->
 
-				<!-- Passenger Type -->
-				<div class="col-span-2">
-					<label for="passengerType" class="block mb-2 text-sm font-medium">Passenger
-						Type</label> <select name="passengerType" id="passengerType"
-						class="w-full px-3 py-2.5 border text-sm border-gray-300 rounded">
-						<option value="">Any</option>
-						<option value="Local">Local</option>
-						<option value="Foreigner">Foreigner</option>
-					</select>
-				</div>
+<div class="main-wrapper">
 
-				<!-- Seats -->
-				<div class="col-span-1">
-					<label for="seats" class="block mb-2 text-sm font-medium">Seats</label>
-					<input type="number" name="seats" id="seats" min="1" value="1"
-						class="w-full px-3 py-2 border border-gray-300 rounded" required />
-				</div>
-			</div>
+    <!-- TOP NAVBAR -->
+	<jsp:include page="fragments/navbar.jsp" />
 
-			<div class="mb-4">
-				<label for="travelDate" class="block mb-2 text-sm">Travel
-					Date</label> <input type="date" name="travelDate" id="travelDate"
-					class="w-full text-sm px-3 py-2 border border-gray-300 rounded"
-					required />
-			</div>
+    <!-- DASHBOARD CONTENT -->
 
-			<div class="mb-4">
-				<label for="promoCode" class="block mb-2 text-sm">Promo Code
-					(optional)</label> <input type="text" name="promoCode" id="promoCode"
-					placeholder="e.g. SWIFT10"
-					class="w-full text-sm px-3 py-2 border border-gray-300 rounded" />
-			</div>
+    <main class="content">
 
-			<button type="submit" style="background: #002932;"
-				class="w-full text-white py-2 rounded ">Search Buses</button>
-		</form>
-	</div>
+        <!-- WELCOME -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h1 class="welcome-title">Welcome back, Admin!</h1>
+                <p class="welcome-description">
+                    Here's what's happening with your bus operations today.
+                </p>
+            </div>
+
+            <div class="date-label">
+                ◷ &nbsp; Dashboard Overview
+            </div>
+
+        </section>
 
 
-	
-</section>
+        <!-- STATISTICS CARDS -->
 
-<!-- About Us Section -->
-<section class="py-16 bg-white mt-50">
-	<div
-		class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-10">
+        <section class="stats-grid">
 
-		<!-- Left Image with World Map & Vehicles -->
-		<div class="md:w-1/2 flex justify-center">
-			<img src="./images/banner-bus.png" alt="Logistics illustration"
-				class="max-w-full h-auto">
-		</div>
+            <div class="stat-card">
 
-		<!-- Right Text Content -->
-		<div class="md:w-1/2">
-			<h2 class="text-3xl font-bold text-primary mb-4">About SwiftBus</h2>
-			<p class="text-gray-700 mb-6">At SwiftBus, weâre committed to
-				making intercity travel smooth and hassle-free. Our platform offers
-				reliable booking, secure payment, and real-time updates for your
-				journey. Whether it's business or leisure, our modern fleet and
-				dedicated service ensure you arrive safely and comfortably.</p>
+                <div class="stat-top">
+                    <span class="stat-label">Total Bookings</span>
+                    <div class="stat-icon icon-blue">▤</div>
+                </div>
 
-			<div class="mb-6">
-				<div class="flex items-start space-x-4 mb-4">
-					<div class="text-accent text-xl">
-						<i class="fas fa-route"></i>
-						<!-- You can replace with an SVG -->
-					</div>
-					<div>
-						<h4 class="text-lg font-semibold text-accent">Nationwide
-							Routes</h4>
-						<p class="text-gray-600 text-sm">Travel across Myanmar with
-							trusted routes covering major cities and towns.</p>
-					</div>
-				</div>
+                <div class="stat-value">1,248</div>
 
-				<div class="flex items-start space-x-4">
-					<div class="text-accent text-xl">
-						<i class="fas fa-clock"></i>
-					</div>
-					<div>
-						<h4 class="text-lg font-semibold text-accent">On-Time Service</h4>
-						<p class="text-gray-600 text-sm">We prioritize punctuality to
-							get you to your destination on time, every time.</p>
-					</div>
-				</div>
-			</div>
+                <div class="stat-footer">
+                    <span class="trend-up">↑ 12.8%</span>
+                    <span>Compared to last month</span>
+                </div>
 
-			<a href="about.jsp"
-				class="inline-block bg-blue-600 text-white px-6 py-3 rounded shadow hover:bg-primary transition">
-				Learn More â </a>
-		</div>
-	</div>
-</section>
+            </div>
 
 
+            <div class="stat-card">
 
-<section class="max-w-6xl mx-auto px-4 py-12">
-	<h2
-		class="text-2xl font-bold text-gray-800 mb-10 text-center font-oswald">Popular
-		Route Groups in Myanmar</h2>
+                <div class="stat-top">
+                    <span class="stat-label">Total Revenue</span>
+                    <div class="stat-icon icon-gold">◈</div>
+                </div>
 
-	<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <div class="stat-value">24.8M</div>
 
-		<!-- Yangon Routes Card -->
-		<div class="bg-white shadow-md rounded-lg overflow-hidden">
-			<img
-				src="https://images.unsplash.com/photo-1606406054042-9c41401efec5"
-				alt="Yangon" class="w-full h-40 object-cover">
-			<div class="p-6">
-				<h3 class="text-xl font-bold text-gray-800 mb-2">Yangon Routes</h3>
-				<ul class="text-sm text-gray-600 space-y-1 mb-4">
-					<li>Yangon â Mandalay</li>
-					<li>Yangon â Bagan</li>
-					<li>Yangon â Taunggyi</li>
-				</ul>
-				<a href="#"
-					class="text-blue-600 text-sm font-medium hover:underline">View
-					all Yangon routes â</a>
-			</div>
-		</div>
+                <div class="stat-footer">
+                    <span class="trend-up">↑ 8.4%</span>
+                    <span>Compared to last month</span>
+                </div>
 
-		<!-- Mandalay Routes Card -->
-		<div class="bg-white shadow-md rounded-lg overflow-hidden">
-			<img
-				src="https://images.unsplash.com/photo-1586941442904-97f931ecded8"
-				alt="Mandalay" class="w-full h-40 object-cover">
-			<div class="p-6">
-				<h3 class="text-xl font-bold text-gray-800 mb-2">Mandalay
-					Routes</h3>
-				<ul class="text-sm text-gray-600 space-y-1 mb-4">
-					<li>Mandalay â Yangon</li>
-					<li>Mandalay â Taunggyi</li>
-					<li>Mandalay â Bagan</li>
-				</ul>
-				<a href="#"
-					class="text-blue-600 text-sm font-medium hover:underline">View
-					all Mandalay routes â</a>
-			</div>
-		</div>
+            </div>
 
-		<!-- Bagan Routes Card -->
-		<div class="bg-white shadow-md rounded-lg overflow-hidden">
-			<img
-				src="https://images.unsplash.com/photo-1601884666338-b17f7a4a21b3"
-				alt="Bagan" class="w-full h-40 object-cover">
-			<div class="p-6">
-				<h3 class="text-xl font-bold text-gray-800 mb-2">Bagan Routes</h3>
-				<ul class="text-sm text-gray-600 space-y-1 mb-4">
-					<li>Bagan â Yangon</li>
-					<li>Bagan â Mandalay</li>
-					<li>Bagan â Inle</li>
-				</ul>
-				<a href="#"
-					class="text-blue-600 text-sm font-medium hover:underline">View
-					all Bagan routes â</a>
-			</div>
-		</div>
 
-	</div>
-</section>
+            <div class="stat-card">
 
-<section class="py-16 bg-white" id="featured-buses">
-	<div class="max-w-7xl mx-auto px-6">
-		<h2 class="text-3xl font-bold text-center text-gray-800 mb-12">ð
-			Featured Buses & Services</h2>
+                <div class="stat-top">
+                    <span class="stat-label">Registered Members</span>
+                    <div class="stat-icon icon-green">♙</div>
+                </div>
 
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="stat-value">856</div>
 
-			<!-- Bus Card -->
-			<div
-				class="bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-6">
-				<img src="https://via.placeholder.com/400x200" alt="VIP Bus"
-					class="w-full h-40 object-cover rounded mb-4">
-				<h3 class="text-xl font-semibold text-blue-700 mb-2">VIP Bus</h3>
-				<p class="text-gray-600 mb-4">Extra legroom, reclining seats,
-					charging ports, and personal curtains for long journeys.</p>
-				<button
-					class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">View
-					Schedules</button>
-			</div>
+                <div class="stat-footer">
+                    <span class="trend-up">↑ 6.2%</span>
+                    <span>Compared to last month</span>
+                </div>
 
-			<!-- Bus Card -->
-			<div
-				class="bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-6">
-				<img src="https://via.placeholder.com/400x200" alt="AC Seater"
-					class="w-full h-40 object-cover rounded mb-4">
-				<h3 class="text-xl font-semibold text-blue-700 mb-2">AC Seater</h3>
-				<p class="text-gray-600 mb-4">Affordable and comfortable
-					air-conditioned buses for quick and convenient travel.</p>
-				<button
-					class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">View
-					Schedules</button>
-			</div>
+            </div>
 
-			<!-- Bus Card -->
-			<div
-				class="bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-6">
-				<img src="https://via.placeholder.com/400x200" alt="Sleeper Bus"
-					class="w-full h-40 object-cover rounded mb-4">
-				<h3 class="text-xl font-semibold text-blue-700 mb-2">Sleeper
-					Bus</h3>
-				<p class="text-gray-600 mb-4">Perfect for overnight travel with
-					fully flat beds, pillows, and blankets provided.</p>
-				<button
-					class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">View
-					Schedules</button>
-			</div>
 
-		</div>
-	</div>
-</section>
+            <div class="stat-card">
 
-<footer class=" text-white py-10" style="background: #002932;">
-	<div
-		class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="stat-top">
+                    <span class="stat-label">Active Buses</span>
+                    <div class="stat-icon icon-purple">▣</div>
+                </div>
 
-		<!-- Brand -->
-		<div>
-			<h3 class="text-xl font-bold mb-4">SwiftBus</h3>
-			<p class="text-sm text-gray-300">Your trusted travel partner for
-				safe and smart bus bookings across Myanmar.</p>
-		</div>
+                <div class="stat-value">32</div>
 
-		<!-- Quick Links -->
-		<div>
-			<h4 class="font-semibold mb-3">Quick Links</h4>
-			<ul class="space-y-2 text-sm text-gray-300">
-				<li><a href="home.jsp" class="hover:underline">Home</a></li>
-				<li><a href="booking.jsp" class="hover:underline">Booking</a></li>
-				<li><a href="tickets.jsp" class="hover:underline">Tickets</a></li>
-				<li><a href="profile.jsp" class="hover:underline">Profile</a></li>
-			</ul>
-		</div>
+                <div class="stat-footer">
+                    <span>Across all routes</span>
+                </div>
 
-		<!-- Support -->
-		<div>
-			<h4 class="font-semibold mb-3">Support</h4>
-			<ul class="space-y-2 text-sm text-gray-300">
-				<li><a href="#" class="hover:underline">Contact Us</a></li>
-				<li><a href="#" class="hover:underline">Help Center</a></li>
-				<li><a href="#" class="hover:underline">Privacy Policy</a></li>
-				<li><a href="#" class="hover:underline">Terms of Use</a></li>
-			</ul>
-		</div>
+            </div>
 
-		<!-- Contact -->
-		<div>
-			<h4 class="font-semibold mb-3">Contact</h4>
-			<p class="text-sm text-gray-300">ð 09 123 456 789</p>
-			<p class="text-sm text-gray-300">ð§ support@swiftbus.com</p>
-			<p class="text-sm text-gray-300 mt-2">ð Yangon, Myanmar</p>
-		</div>
+        </section>
 
-	</div>
 
-	<div
-		class="text-center text-sm text-gray-400 mt-10 border-t border-gray-700 pt-4">
-		Â© 2025 SwiftBus. All rights reserved.</div>
-</footer>
+        <!-- CHART AND FLEET -->
+
+        <section class="dashboard-grid">
+
+            <!-- BOOKING ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2 class="panel-title">Booking Activity</h2>
+                        <p class="panel-subtitle">
+                            Overview of booking performance
+                        </p>
+                    </div>
+
+                    <select class="period-select" aria-label="Select period">
+                        <option>This Week</option>
+                        <option>This Month</option>
+                        <option>This Year</option>
+                    </select>
+
+                </div>
+
+
+                <div class="chart-summary">
+
+                    <div>
+                        <strong>248</strong>
+                        <span>Total bookings this week</span>
+                    </div>
+
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot"></span>
+                            Bookings
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot gold"></span>
+                            Cancelled
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-area">
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 48%;"></div>
+                            <div class="bar gold" style="height: 12%;"></div>
+                        </div>
+                        <span class="chart-day">Mon</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 70%;"></div>
+                            <div class="bar gold" style="height: 18%;"></div>
+                        </div>
+                        <span class="chart-day">Tue</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 57%;"></div>
+                            <div class="bar gold" style="height: 10%;"></div>
+                        </div>
+                        <span class="chart-day">Wed</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 85%;"></div>
+                            <div class="bar gold" style="height: 15%;"></div>
+                        </div>
+                        <span class="chart-day">Thu</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 66%;"></div>
+                            <div class="bar gold" style="height: 9%;"></div>
+                        </div>
+                        <span class="chart-day">Fri</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 95%;"></div>
+                            <div class="bar gold" style="height: 20%;"></div>
+                        </div>
+                        <span class="chart-day">Sat</span>
+                    </div>
+
+                    <div class="chart-column">
+                        <div class="bar-group">
+                            <div class="bar" style="height: 76%;"></div>
+                            <div class="bar gold" style="height: 13%;"></div>
+                        </div>
+                        <span class="chart-day">Sun</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FLEET OVERVIEW -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Bus Fleet Overview</h2>
+                        <p class="panel-subtitle">Buses by category</p>
+                    </div>
+                </div>
+
+
+                <div class="fleet-list">
+
+                    <div class="fleet-item">
+                        <div class="fleet-info">
+                            <span class="fleet-name">VIP</span>
+                            <span class="fleet-count">12 Buses</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="fleet-item">
+                        <div class="fleet-info">
+                            <span class="fleet-name">AC</span>
+                            <span class="fleet-count">10 Buses</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill gold" style="width: 63%;"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="fleet-item">
+                        <div class="fleet-info">
+                            <span class="fleet-name">Sleeper</span>
+                            <span class="fleet-count">10 Buses</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill green" style="width: 63%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="fleet-total">
+                    <span>Total registered buses</span>
+                    <strong>32 Buses</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT BOOKINGS -->
+
+        <section class="table-panel">
+
+            <div class="table-panel-header">
+
+                <div>
+                    <h2 class="panel-title">Recent Bookings</h2>
+                    <p class="panel-subtitle">
+                        Latest booking activities across your system
+                    </p>
+                </div>
+
+                <a href="#" class="view-all">
+                    View all bookings →
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="booking-table">
+
+                    <thead>
+                        <tr>
+                            <th>BOOKING ID</th>
+                            <th>PASSENGER</th>
+                            <th>ROUTE</th>
+                            <th>TRAVEL DATE</th>
+                            <th>AMOUNT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td class="booking-id">#BK-1024</td>
+                            <td class="passenger-name">Aung Aung</td>
+                            <td>Yangon → Mandalay</td>
+                            <td>Nov 18, 2026</td>
+                            <td class="amount">45,000 MMK</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td class="booking-id">#BK-1023</td>
+                            <td class="passenger-name">Su Su</td>
+                            <td>Mandalay → Yangon</td>
+                            <td>Nov 19, 2026</td>
+                            <td class="amount">60,000 MMK</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td class="booking-id">#BK-1022</td>
+                            <td class="passenger-name">Mg Mg</td>
+                            <td>Yangon → Naypyidaw</td>
+                            <td>Nov 20, 2026</td>
+                            <td class="amount">35,000 MMK</td>
+                            <td><span class="status confirmed">Confirmed</span></td>
+                        </tr>
+
+                        <tr>
+                            <td class="booking-id">#BK-1021</td>
+                            <td class="passenger-name">Hnin Hnin</td>
+                            <td>Yangon → Mandalay</td>
+                            <td>Nov 21, 2026</td>
+                            <td class="amount">45,000 MMK</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+            <span>© 2026 SwiftBus Express. All rights reserved.</span>
+            <span>Admin Dashboard</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+    }
+</script>
 
 </body>
-
 </html>
+c

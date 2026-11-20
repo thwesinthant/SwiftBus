@@ -47,10 +47,7 @@ public class BookingController {
 	private final PaymentService paymentService;
 	private final TicketPdfService ticketPdfService;
 
-	// --------------------------------------------------
 	// STEP 2: Confirm selected seats and display traveller form
-	// --------------------------------------------------
-
 	@PostMapping("/steptwo")
 	public String bookingStepTwo(@RequestParam String busNo, @RequestParam Integer scheduleId,
 			@RequestParam String selectedSeats, ModelMap model, HttpSession session,
@@ -130,10 +127,7 @@ public class BookingController {
 		return "bookingsteptwo";
 	}
 
-	// --------------------------------------------------
 	// STEP 3: Save traveller details and display payment page
-	// --------------------------------------------------
-
 	@PostMapping("/stepthree")
 	public String bookingStepThree(@RequestParam String busNo, @RequestParam Integer scheduleId,
 			@RequestParam String selectedSeats, @RequestParam String name, @RequestParam String gender,
@@ -232,10 +226,7 @@ public class BookingController {
 		}
 	}
 
-	// --------------------------------------------------
 	// STEP 4: Create pending booking and mock payment
-	// --------------------------------------------------
-
 	@PostMapping("/stepfour")
 	public String bookingStepFour(@RequestParam String paymentMethod, HttpSession session,
 			RedirectAttributes redirectAttributes) {
@@ -287,10 +278,7 @@ public class BookingController {
 		}
 	}
 
-	// --------------------------------------------------
 	// Display mock payment page
-	// --------------------------------------------------
-
 	@GetMapping("/mock-payment")
 	public String showMockPayment(HttpSession session, ModelMap model, RedirectAttributes redirectAttributes) {
 
@@ -325,10 +313,7 @@ public class BookingController {
 		}
 	}
 
-	// --------------------------------------------------
 	// Process mock payment result
-	// --------------------------------------------------
-
 	@PostMapping("/mock-payment/result")
 	public String processMockPaymentResult(@RequestParam String result, HttpSession session,
 			RedirectAttributes redirectAttributes) {
@@ -386,10 +371,7 @@ public class BookingController {
 		}
 	}
 
-	// --------------------------------------------------
 	// Clear mock payment session attributes
-	// --------------------------------------------------
-
 	private void clearMockPaymentSession(HttpSession session) {
 		session.removeAttribute("mockPaymentId");
 		session.removeAttribute("mockBusNo");
@@ -397,22 +379,36 @@ public class BookingController {
 		session.removeAttribute("mockSelectedSeats");
 	}
 
-	// --------------------------------------------------
 	// Booking confirmation page
-	// --------------------------------------------------
-
 	@GetMapping("/confirmation")
-	public String bookingConfirmation(@RequestParam Long bookingId, ModelMap model) {
+	public String bookingConfirmation(@RequestParam Long bookingId, ModelMap model,
+			RedirectAttributes redirectAttributes) {
 
-		model.addAttribute("bookingId", bookingId);
+		String email = SecurityContextHolder.getContext().getAuthentication().getName();
 
-		return "bookingconfirm";
+		Member member = memberRepo.findOneByAccountEmail(email)
+				.orElseThrow(() -> new AppBusinessException("Member not found."));
+
+		try {
+			var payment = paymentService.getSuccessfulPayment(bookingId, member);
+
+			model.addAttribute("bookingId", bookingId);
+			model.addAttribute("paymentMethod", payment.getPaymentMethod());
+			model.addAttribute("transactionReference", payment.getTransactionReference());
+			model.addAttribute("totalAmount", payment.getAmount());
+			model.addAttribute("paymentStatus", payment.getStatus().name());
+
+			return "bookingconfirm";
+
+		} catch (IllegalArgumentException e) {
+
+			redirectAttributes.addFlashAttribute("error", e.getMessage());
+
+			return "redirect:/bus";
+		}
 	}
 
-	// --------------------------------------------------
 	// Download confirmed ticket as PDF
-	// --------------------------------------------------
-
 	@GetMapping("/{bookingId}/ticket.pdf")
 	public ResponseEntity<byte[]> downloadTicket(@PathVariable Long bookingId) {
 

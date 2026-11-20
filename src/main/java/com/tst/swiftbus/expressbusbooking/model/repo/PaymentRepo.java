@@ -15,4 +15,8 @@ public interface PaymentRepo extends BaseRepository<Payment, Long> {
 	Optional<Payment> findByTransactionReference(String transactionReference);
 
 	List<Payment> findAllByBooking_IdAndStatusOrderByPaidAtDesc(Long bookingId, PaymentStatus status);
+
+	Optional<Payment> findFirstByBooking_IdAndBooking_Member_IdAndStatusOrderByPaidAtDesc(Long bookingId, Long memberId,
+			PaymentStatus status);
+
 }

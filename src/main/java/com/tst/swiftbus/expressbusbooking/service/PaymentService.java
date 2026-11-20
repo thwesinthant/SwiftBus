@@ -115,4 +115,13 @@ public class PaymentService {
 			throw new IllegalStateException("You are not allowed to access this payment.");
 		}
 	}
+
+	@Transactional(readOnly = true)
+	public Payment getSuccessfulPayment(Long bookingId, Member member) {
+
+		return paymentRepo
+				.findFirstByBooking_IdAndBooking_Member_IdAndStatusOrderByPaidAtDesc(bookingId, member.getId(),
+						PaymentStatus.SUCCESS)
+				.orElseThrow(() -> new IllegalArgumentException("Successful payment was not found for this booking."));
+	}
 }

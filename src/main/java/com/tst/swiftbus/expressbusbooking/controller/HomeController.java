@@ -1,19 +1,24 @@
 package com.tst.swiftbus.expressbusbooking.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import com.tst.swiftbus.expressbusbooking.service.TestimonialService;
+
+import lombok.RequiredArgsConstructor;
+
 @Controller
+@RequiredArgsConstructor
 public class HomeController {
 
-	@GetMapping("/home")
-	public String showHomePage() {
-		return "home"; // home.jsp
-	}
+	private final TestimonialService testimonialService;
 
-	@GetMapping("/index")
-	public String index() {
-		return "index";
+	@GetMapping("/home")
+	public String showHomePage(Model model) {
+		model.addAttribute("approvedTestimonials", testimonialService.getApprovedTestimonials());
+
+		return "home";
 	}
 
 	@GetMapping("/searchdetail")
@@ -22,21 +27,4 @@ public class HomeController {
 		return "searchdetail"; // This means /WEB-INF/views/searchdetail.jsp
 	}
 
-	@GetMapping("/booking")
-	public String booking() {
-
-		return "booking"; // This means /WEB-INF/views/searchdetail.jsp
-	}
-
-	@GetMapping("/bookingconfirm")
-	public String bookingconfirm() {
-
-		return "bookingconfirm"; // This means /WEB-INF/views/searchdetail.jsp
-	}
-
-	@GetMapping("/profile")
-	public String profile() {
-
-		return "profile"; // This means /WEB-INF/views/searchdetail.jsp
-	}
 }

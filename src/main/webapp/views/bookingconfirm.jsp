@@ -362,6 +362,56 @@
     text-align: center;
 }
 
+
+/* Download PDF Ticket */
+.download-ticket-btn {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 17px;
+    
+    margin: auto;
+    margin-top: 20px;
+
+    border: 1px solid #CDE0E7;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #0F6E8C;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.download-ticket-btn:hover {
+    border-color: #0F6E8C;
+    background: #F0F7F9;
+    color: #0A4F66;
+    transform: translateY(-1px);
+}
+
+.download-ticket-btn .fa-file-pdf {
+    font-size: 15px;
+    color: red;
+}
+
+.download-ticket-btn .download-arrow {
+    margin-left: 3px;
+    font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .download-ticket-btn {
+        transition: none;
+    }
+}
+
+
 /* Responsive */
 @media (max-width: 650px) {
     .confirmation-page {
@@ -589,9 +639,9 @@
                         <div class="detail-label">Payment Status</div>
                         <div class="detail-value">
                             <span class="payment-status">
-                                <span class="payment-status-dot"></span>
-                                Paid
-                            </span>
+							    <span class="payment-status-dot"></span>
+							    <c:out value="${paymentStatus}" />
+							</span>
                         </div>
                     </div>
 
@@ -618,11 +668,16 @@
             </div>
         </section>
 
+
+
 <a href="${pageContext.request.contextPath}/booking/${bookingId}/ticket.pdf"
-   class="btn btn-primary">
-    <i class="fa-solid fa-file-pdf"></i>
-    Download PDF Ticket
+   class="download-ticket-btn">
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+    <span>Download PDF Ticket</span>
+    <i class="fa-solid fa-arrow-down download-arrow" aria-hidden="true"></i>
 </a>
+
+
 
         <!-- Actions -->
         <div class="confirmation-footer">

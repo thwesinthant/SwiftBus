@@ -166,6 +166,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;}
 .testi-person b{display:block;font-size:14px;}
 .testi-person span{font-size:12.5px;color:var(--color-text-secondary);}
+.testi-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    padding: var(--space-5);
+}
 
 /* ================= CTA BANNER ================= */
 .cta-banner{position:relative;border-radius:56px 20px 56px 20px;overflow:hidden;padding:var(--space-8) var(--space-7);color:#fff;text-align:center;box-shadow:0 30px 60px rgba(0,19,26,.28);}

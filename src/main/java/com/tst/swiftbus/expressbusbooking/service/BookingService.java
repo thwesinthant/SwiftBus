@@ -1,6 +1,8 @@
 package com.tst.swiftbus.expressbusbooking.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -194,6 +196,69 @@ public class BookingService {
 		seatHoldRepo.releaseHolds(busNo, scheduleId, seatNos, member.getAccount().getId());
 
 		return cancelledBooking;
+	}
+
+	// Get total bookings for a member
+	@Transactional(readOnly = true)
+	public long getTotalBookings(Long memberId) {
+		return bookingRepo.countByMember_Id(memberId);
+	}
+
+	// Get completed trips for a member
+	@Transactional(readOnly = true)
+	public long getCompletedTrips(Long memberId) {
+		return bookingRepo.countByMember_IdAndStatus(memberId, BookingStatus.COMPLETED);
+	}
+
+	// Get upcoming trips for a member
+	@Transactional(readOnly = true)
+	public long getUpcomingTrips(Long memberId) {
+		return bookingRepo.countByMember_IdAndStatusAndSchedule_DepartureTimeAfter(memberId, BookingStatus.CONFIRMED,
+				LocalDateTime.now(ZoneId.of("Asia/Yangon")));
+	}
+
+	// Get all bookings for a member
+	@Transactional(readOnly = true)
+	public List<Booking> getMemberBookings(Long memberId) {
+		return bookingRepo.findAllByMember_IdOrderByBookingTimeDesc(memberId);
+	}
+
+	// Get filtered bookings for a member
+	@Transactional(readOnly = true)
+	public List<Booking> getMemberBookings(Long memberId, String filter) {
+
+		List<Booking> bookings = bookingRepo.findAllByMember_IdOrderByBookingTimeDesc(memberId);
+
+		LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Yangon"));
+
+		String normalizedFilter = (filter == null || filter.isBlank()) ? "all" : filter.trim().toLowerCase();
+
+		return bookings.stream().filter(booking -> {
+			LocalDateTime departureTime = booking.getSchedule().getDepartureTime();
+
+			return switch (normalizedFilter) {
+			case "upcoming" ->
+				booking.getStatus() == BookingStatus.CONFIRMED && departureTime != null && departureTime.isAfter(now);
+
+			case "pending" -> booking.getStatus() == BookingStatus.PENDING;
+
+			case "past" ->
+				booking.getStatus() == BookingStatus.COMPLETED || (booking.getStatus() == BookingStatus.CONFIRMED
+						&& departureTime != null && !departureTime.isAfter(now));
+
+			case "cancelled" -> booking.getStatus() == BookingStatus.CANCELLED;
+
+			default -> true;
+			};
+		}).toList();
+	}
+
+	@Transactional
+	public int completeArrivedBookings() {
+
+		LocalDateTime cutoffTime = LocalDateTime.now(ZoneId.of("Asia/Yangon")).minusMinutes(30);
+
+		return bookingRepo.completeArrivedBookings(BookingStatus.CONFIRMED, BookingStatus.COMPLETED, cutoffTime);
 	}
 
 }

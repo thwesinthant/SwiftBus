@@ -17,11 +17,11 @@ public class WebApplicationConfig implements WebMvcConfigurer {
 		// Login page
 		registry.addViewController("/signin").setViewName("anonymous/signin");
 
-		// Map /admin/home to admin/home.jsp
+		// Admin dashboard
 		registry.addViewController("/admin/home").setViewName("admin/home");
 
-		// (Optional) Map /member/home to member/home.jsp
+		// Member home
 		registry.addViewController("/member/home").setViewName("member/home");
-
 	}
+
 }
