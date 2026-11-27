@@ -28,12 +28,14 @@
             Bus Management
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="${pageContext.request.contextPath}/admin/route"
+   class="nav-link ${activeMenu eq 'route' ? 'active' : ''}">
             <span class="nav-icon">⇄</span>
             Route Management
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="${pageContext.request.contextPath}/admin/schedule"
+   class="nav-link ${activeMenu eq 'schedule' ? 'active' : ''}">
             <span class="nav-icon">▦</span>
             Schedule Management
         </a>

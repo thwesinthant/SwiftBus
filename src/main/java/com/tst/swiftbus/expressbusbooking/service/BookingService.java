@@ -65,17 +65,14 @@ public class BookingService {
 
 		Long accountId = member.getAccount().getId();
 
-		// Verify that every selected seat still has an active hold.
-		seatService.getActiveHoldExpiry(busNo, scheduleId, seatNos, accountId);
-
 		// Get the price from the database, not from the browser.
-		BigDecimal price = schedule.getBus().getBusType().getPrice();
+		BigDecimal price = schedule.getPrice();
 
-		if (price == null || price.signum() < 0) {
+		if (price == null || price.signum() <= 0) {
 			throw new IllegalStateException("The bus ticket price is invalid.");
 		}
 
-		double totalPrice = price.doubleValue() * seatNos.size();
+		BigDecimal totalPrice = price.multiply(BigDecimal.valueOf(seatNos.size()));
 
 		Booking booking = new Booking();
 		booking.setMember(member);
@@ -86,6 +83,13 @@ public class BookingService {
 		List<BookedSeat> bookedSeats = new ArrayList<>();
 
 		for (Integer seatNo : seatNos) {
+
+			if (seatNo < 1 || seatNo > schedule.getCapacity()) {
+				throw new IllegalArgumentException("Seat " + seatNo + " is outside this schedule's capacity.");
+			}
+
+			// Verify that every selected seat still has an active hold.
+			seatService.getActiveHoldExpiry(busNo, scheduleId, seatNos, accountId);
 
 			BusSeatPk seatPk = new BusSeatPk(busNo, seatNo);
 
@@ -122,7 +126,8 @@ public class BookingService {
 		Booking booking = bookingRepo.findById(bookingId)
 				.orElseThrow(() -> new IllegalArgumentException("Booking was not found."));
 
-		if (member == null || booking.getMember() == null || booking.getMember().getId() != member.getId()) {
+		if (member == null || booking.getMember() == null
+				|| !java.util.Objects.equals(booking.getMember().getId(), member.getId())) {
 
 			throw new IllegalArgumentException("You are not authorized to confirm this booking.");
 		}

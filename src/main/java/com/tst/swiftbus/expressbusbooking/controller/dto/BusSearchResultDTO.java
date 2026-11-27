@@ -6,8 +6,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 import com.tst.swiftbus.expressbusbooking.model.entity.Bus;
-import com.tst.swiftbus.expressbusbooking.model.entity.BusRoute;
-import com.tst.swiftbus.expressbusbooking.model.entity.BusRoute_;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule_;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusType;
@@ -25,17 +23,18 @@ public record BusSearchResultDTO(String busNo, String busName, String startLocat
 		String passengerType, BusCategory category, BigDecimal pricePerSeat, String imageUrl, Integer scheduleId) {
 
 	public static void select(CriteriaBuilder cb, CriteriaQuery<BusSearchResultDTO> cq, Root<Bus> root,
-			Join<Bus, BusRoute> route, Join<Bus, BusSchedule> schedule, Join<Bus, BusType> busType) {
+			Join<Bus, BusSchedule> schedule, Join<Bus, BusType> busType) {
 
 		cq.multiselect(root.get(Bus_.busNo).alias("busNo"), root.get(Bus_.busName).alias("busName"),
-				route.get(BusRoute_.startLocation).alias("startLocation"),
-				route.get(BusRoute_.endLocation).alias("endLocation"),
+				schedule.get(BusSchedule_.routeStartLocation).alias("startLocation"),
+				schedule.get(BusSchedule_.routeEndLocation).alias("endLocation"),
 				schedule.get(BusSchedule_.departureTime).alias("departureTime"),
 				schedule.get(BusSchedule_.arrivalTime).alias("arrivalTime"),
 				schedule.get(BusSchedule_.availableSeats).alias("availableSeats"),
 				busType.get(BusType_.typeName).alias("ticketType"), cb.literal("Local").alias("passengerType"),
-				busType.get(BusType_.category).alias("category"), busType.get(BusType_.price).alias("pricePerSeat"),
-				root.get(Bus_.IMAGE_URL).alias("imageUrl"), schedule.get(BusSchedule_.scheduleId).alias("scheduleId"));
+				busType.get(BusType_.category).alias("category"),
+				schedule.get(BusSchedule_.price).alias("pricePerSeat"), root.get(Bus_.IMAGE_URL).alias("imageUrl"),
+				schedule.get(BusSchedule_.scheduleId).alias("scheduleId"));
 	}
 
 	public String getFormattedDepartureTime() {

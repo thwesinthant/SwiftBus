@@ -100,7 +100,9 @@
         </c:forEach>
     </select>
 
-    <small>Selecting a bus type determines its capacity and price.</small>
+    <small>
+	    Selecting a bus type determines its category and price.
+	</small>
 
     <c:if test="${not empty errors}">
         <small class="field-error">${errors}</small>
@@ -160,19 +162,30 @@
                         <div class="bus-form-section-icon">▦</div>
                         <div>
                             <h3>Seat Information</h3>
-                            <p>These values will be determined by the selected bus type.</p>
+                            <p>Set the seat capacity for this individual bus.</p>
                         </div>
                     </div>
 
                     <div class="bus-form-grid">
 
                         <div class="bus-field">
-                            <label for="capacity">Seat Capacity</label>
-                            <input type="text"
-                                   id="capacity"
-                                   placeholder="Select bus type first"
-                                   readonly>
-                        </div>
+						
+						    <label for="capacity">
+						        Seat Capacity <span>*</span>
+						    </label>
+						
+						    <input type="number"
+						           id="capacity"
+						           name="capacity"
+						           value="${form.capacity}"
+						           placeholder="e.g. 40"
+						           min="1"
+						           step="1"
+						           required>
+						
+						    <small>Enter the total number of seats in this bus.</small>
+						
+						</div>
 
                         <div class="bus-field">
                             <label for="price">Price Per Seat</label>
@@ -186,7 +199,8 @@
 
                     <div class="bus-info-note">
                         <span>ⓘ</span>
-                        Seat capacity and price will be automatically loaded from the selected bus type.
+                        Seat capacity is entered individually for each bus.
+Price per seat is determined by the selected bus type.
                     </div>
 
                 </section>

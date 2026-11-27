@@ -7,8 +7,6 @@ import java.util.List;
 import org.springframework.util.StringUtils;
 
 import com.tst.swiftbus.expressbusbooking.model.entity.Bus;
-import com.tst.swiftbus.expressbusbooking.model.entity.BusRoute;
-import com.tst.swiftbus.expressbusbooking.model.entity.BusRoute_;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule_;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusType;
@@ -49,8 +47,7 @@ public class BusSearchDTO {
 	private String sortBy = "lowestPrice";
 	private String departurePeriod;
 
-	public Predicate[] where(CriteriaBuilder cb, Join<Bus, BusRoute> route, Join<Bus, BusSchedule> schedule,
-			Join<Bus, BusType> busType) {
+	public Predicate[] where(CriteriaBuilder cb, Join<Bus, BusSchedule> schedule, Join<Bus, BusType> busType) {
 
 		List<Predicate> list = new ArrayList<>();
 
@@ -60,11 +57,11 @@ public class BusSearchDTO {
 		}
 
 		if (StringUtils.hasText(startLocation)) {
-			list.add(cb.equal(route.get(BusRoute_.startLocation), startLocation));
+			list.add(cb.equal(schedule.get(BusSchedule_.routeStartLocation), startLocation));
 		}
 
 		if (StringUtils.hasText(endLocation)) {
-			list.add(cb.equal(route.get(BusRoute_.endLocation), endLocation));
+			list.add(cb.equal(schedule.get(BusSchedule_.routeEndLocation), endLocation));
 		}
 
 		if (travelDate != null) {

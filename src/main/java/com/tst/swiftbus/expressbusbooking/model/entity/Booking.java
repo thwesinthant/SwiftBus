@@ -1,5 +1,6 @@
 package com.tst.swiftbus.expressbusbooking.model.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -52,8 +53,8 @@ public class Booking {
 	private BookingStatus status = BookingStatus.PENDING;
 
 	// Total amount
-	@Column(nullable = false)
-	private Double totalPrice;
+	@Column(nullable = false, precision = 12, scale = 2)
+	private BigDecimal totalPrice;
 
 	// One booking can have many booked seats
 	@OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)

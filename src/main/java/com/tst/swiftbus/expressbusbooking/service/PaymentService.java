@@ -1,7 +1,6 @@
 
 package com.tst.swiftbus.expressbusbooking.service;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
@@ -38,14 +37,14 @@ public class PaymentService {
 
 		Booking booking = bookingService.createPendingBooking(busNo, scheduleId, selectedSeats, member, passenger);
 
-		if (booking.getTotalPrice() == null || booking.getTotalPrice() <= 0) {
+		if (booking.getTotalPrice() == null || booking.getTotalPrice().signum() <= 0) {
 			throw new IllegalStateException("The booking total is invalid.");
 		}
 
 		Payment payment = new Payment();
 		payment.setBooking(booking);
 		payment.setPaymentMethod(paymentMethod);
-		payment.setAmount(BigDecimal.valueOf(booking.getTotalPrice()));
+		payment.setAmount(booking.getTotalPrice());
 		payment.setStatus(PaymentStatus.PENDING);
 
 		return paymentRepo.saveAndFlush(payment);

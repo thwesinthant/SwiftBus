@@ -28,6 +28,13 @@ public class Bus {
 	@Column(name = "image_url", length = 255)
 	private String imageUrl;
 
+	// Each physical bus has its own seat capacity
+	@Column(nullable = false)
+	private Integer capacity;
+
+	@Column(nullable = false)
+	private boolean active = true;
+
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "type_name", nullable = false)
 	private BusType busType;
@@ -40,7 +47,8 @@ public class Bus {
 	@OneToMany(mappedBy = "bus", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<BusSchedule> schedules;
 
-	// One bus has many seats
+	// One bus has many physical seats
 	@OneToMany(mappedBy = "bus", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<BusSeat> seats;
+
 }

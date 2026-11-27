@@ -9,6 +9,8 @@ import com.tst.swiftbus.expressbusbooking.model.entity.Bus;
 
 public interface BusRepo extends BaseRepository<Bus, String> {
 
+	boolean existsByRoute_RouteId(Integer routeId);
+
 	@Query("""
 			SELECT b FROM Bus b
 			JOIN FETCH b.busType
@@ -16,4 +18,14 @@ public interface BusRepo extends BaseRepository<Bus, String> {
 			ORDER BY b.busNo
 			""")
 	List<Bus> findAllWithDetails();
+
+	@Query("""
+			SELECT b FROM Bus b
+			JOIN FETCH b.busType
+			JOIN FETCH b.route
+			WHERE b.active = true
+			ORDER BY b.busNo
+			""")
+	List<Bus> findAllActiveWithDetails();
+
 }

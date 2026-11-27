@@ -3,7 +3,6 @@ package com.tst.swiftbus.expressbusbooking.model.entity;
 import java.math.BigDecimal;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -36,7 +35,6 @@ public class BusRoute {
 	@Column(name = "distance", nullable = false, precision = 10, scale = 2)
 	private BigDecimal distance;
 
-	// One route can have many buses
-	@OneToMany(mappedBy = "route", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(mappedBy = "route")
 	private List<Bus> buses;
 }

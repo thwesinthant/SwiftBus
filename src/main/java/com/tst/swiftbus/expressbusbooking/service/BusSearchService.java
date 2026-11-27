@@ -11,7 +11,6 @@ import com.tst.swiftbus.expressbusbooking.controller.dto.BusSearchResultDTO;
 import com.tst.swiftbus.expressbusbooking.model.PageResult;
 import com.tst.swiftbus.expressbusbooking.model.entity.Bus;
 import com.tst.swiftbus.expressbusbooking.model.entity.BusSchedule_;
-import com.tst.swiftbus.expressbusbooking.model.entity.BusType_;
 import com.tst.swiftbus.expressbusbooking.model.entity.Bus_;
 import com.tst.swiftbus.expressbusbooking.model.repo.BusSearchRepo;
 
@@ -38,18 +37,16 @@ public class BusSearchService {
 			var root = cq.from(Bus.class);
 
 			// Create each JOIN only once
-			var route = root.join(Bus_.route, JoinType.INNER);
 			var schedule = root.join(Bus_.schedules, JoinType.INNER);
 			var busType = root.join(Bus_.busType, JoinType.INNER);
 
-			// Reuse the same JOINs for selecting and filtering
-			BusSearchResultDTO.select(cb, cq, root, route, schedule, busType);
+			BusSearchResultDTO.select(cb, cq, root, schedule, busType);
 
-			cq.where(form.where(cb, route, schedule, busType));
+			cq.where(cb.and(cb.isTrue(root.get(Bus_.active)), cb.and(form.where(cb, schedule, busType))));
 
 			// Sorting uses the same JOINs
 			if ("highestPrice".equals(form.getSortBy())) {
-				cq.orderBy(cb.desc(busType.get(BusType_.price)));
+				cq.orderBy(cb.desc(schedule.get(BusSchedule_.price)));
 
 			} else if ("earliestDeparture".equals(form.getSortBy())) {
 				cq.orderBy(cb.asc(schedule.get(BusSchedule_.departureTime)));
@@ -69,7 +66,7 @@ public class BusSearchService {
 
 			} else {
 				// Default: lowest price first
-				cq.orderBy(cb.asc(busType.get(BusType_.price)));
+				cq.orderBy(cb.asc(schedule.get(BusSchedule_.price)));
 			}
 
 			return cq;
@@ -82,13 +79,12 @@ public class BusSearchService {
 			var cq = cb.createQuery(Long.class);
 			var root = cq.from(Bus.class);
 
-			var route = root.join(Bus_.route, JoinType.INNER);
 			var schedule = root.join(Bus_.schedules, JoinType.INNER);
 			var busType = root.join(Bus_.busType, JoinType.INNER);
 
 			cq.select(cb.countDistinct(schedule.get(BusSchedule_.scheduleId)));
 
-			cq.where(form.where(cb, route, schedule, busType));
+			cq.where(cb.and(cb.isTrue(root.get(Bus_.active)), cb.and(form.where(cb, schedule, busType))));
 
 			return cq;
 		};
@@ -101,14 +97,12 @@ public class BusSearchService {
 			var root = cq.from(Bus.class);
 
 			// Create the required joins
-			var route = root.join(Bus_.route, JoinType.INNER);
 			var schedule = root.join(Bus_.schedules, JoinType.INNER);
 			var busType = root.join(Bus_.busType, JoinType.INNER);
 
-			// Pass all required arguments
-			BusSearchResultDTO.select(cb, cq, root, route, schedule, busType);
+			BusSearchResultDTO.select(cb, cq, root, schedule, busType);
 
-			cq.where(cb.equal(root.get(Bus_.busNo), busNo));
+			cq.where(cb.and(cb.equal(root.get(Bus_.busNo), busNo), cb.isTrue(root.get(Bus_.active))));
 
 			// Return the earliest schedule if multiple schedules exist
 			cq.orderBy(cb.asc(schedule.get(BusSchedule_.departureTime)));

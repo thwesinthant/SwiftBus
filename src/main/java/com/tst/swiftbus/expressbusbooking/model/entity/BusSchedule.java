@@ -1,7 +1,7 @@
 package com.tst.swiftbus.expressbusbooking.model.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,6 +32,16 @@ public class BusSchedule {
 	@JoinColumn(name = "route_id", referencedColumnName = "route_id", nullable = false)
 	private BusRoute route;
 
+	// Route snapshot
+	@Column(name = "route_start_location", nullable = false, length = 100)
+	private String routeStartLocation;
+
+	@Column(name = "route_end_location", nullable = false, length = 100)
+	private String routeEndLocation;
+
+	@Column(name = "route_distance", nullable = false, precision = 10, scale = 2)
+	private BigDecimal routeDistance;
+
 	@Column(name = "available_seats")
 	private Integer availableSeats;
 
@@ -42,9 +52,15 @@ public class BusSchedule {
 	private LocalDateTime arrivalTime;
 
 	@Column(name = "estimated_duration", nullable = false)
-	private LocalTime estimatedDuration;
+	private Long estimatedDuration;
 
 	@Column(name = "promo_code")
 	private String promoCode;
+
+	@Column(nullable = false)
+	private Integer capacity;
+
+	@Column(nullable = false, precision = 10, scale = 2)
+	private BigDecimal price;
 
 }

@@ -177,7 +177,7 @@
                     </td>
 
                     <td>
-                        ${bus.busType.capacity} Seats
+                        ${bus.capacity} Seats
                     </td>
 
                     <td>
@@ -197,11 +197,45 @@
 							    Edit
 							</a>
 
-                            <button type="button"
-                                    class="bus-action delete"
-                                    onclick="alert('Delete feature will be implemented later.')">
-                                Delete
-                            </button>
+                            <c:choose>
+
+						    <c:when test="${bus.active}">
+						
+						        <form action="${pageContext.request.contextPath}/admin/bus/deactivate/${bus.busNo}"
+						              method="post"
+						              onsubmit="return confirm('Are you sure you want to deactivate this bus?');">
+						
+						            <input type="hidden"
+						                   name="${_csrf.parameterName}"
+						                   value="${_csrf.token}">
+						
+						            <button type="submit" class="bus-action delete">
+						                Deactivate
+						            </button>
+						
+						        </form>
+						
+						    </c:when>
+						
+						    <c:otherwise>
+						
+						        <form action="${pageContext.request.contextPath}/admin/bus/activate/${bus.busNo}"
+						              method="post"
+						              onsubmit="return confirm('Do you want to activate this bus again?');">
+						
+						            <input type="hidden"
+						                   name="${_csrf.parameterName}"
+						                   value="${_csrf.token}">
+						
+						            <button type="submit" class="bus-action edit">
+						                Activate
+						            </button>
+						
+						        </form>
+						
+						    </c:otherwise>
+						
+						</c:choose>
 
                         </div>
                     </td>

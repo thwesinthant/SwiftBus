@@ -118,7 +118,8 @@ public class SeatService {
 			// Check whether this seat is booked for the requested schedule.
 			var isBooked = cb.and(cb.isNotNull(bookingJoin.get("id")),
 					cb.equal(bookingJoin.get("status"), BookingStatus.CONFIRMED),
-					cb.equal(bookingJoin.get("schedule").get("scheduleId"), scheduleId));
+					cb.equal(bookingJoin.get("schedule").get("scheduleId"), scheduleId),
+					cb.isFalse(bookedJoin.get("isCancelled")));
 
 			// Check whether this seat has an active hold for this schedule only.
 			var isHeld = cb.and(cb.isNotNull(holdJoin.get("id")), cb.equal(holdJoin.get("scheduleId"), scheduleId),

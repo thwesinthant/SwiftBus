@@ -1,6 +1,6 @@
-
 package com.tst.swiftbus.expressbusbooking.controller.dto;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -19,6 +19,10 @@ public class BusFormDTO {
 
 	@NotBlank(message = "Please select a bus type")
 	private String busTypeName;
+
+	@NotNull(message = "Seat capacity is required")
+	@Min(value = 1, message = "Seat capacity must be at least 1")
+	private Integer capacity;
 
 	@NotNull(message = "Please select a bus route")
 	private Integer routeId;

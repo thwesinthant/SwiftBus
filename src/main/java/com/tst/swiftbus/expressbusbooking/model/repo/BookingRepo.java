@@ -46,4 +46,5 @@ public interface BookingRepo extends BaseRepository<Booking, Long> {
 	int completeArrivedBookings(@Param("confirmedStatus") BookingStatus confirmedStatus,
 			@Param("completedStatus") BookingStatus completedStatus, @Param("cutoffTime") LocalDateTime cutoffTime);
 
+	boolean existsBySchedule_ScheduleId(Integer scheduleId);
 }

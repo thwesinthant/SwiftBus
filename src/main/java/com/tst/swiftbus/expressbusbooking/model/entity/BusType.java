@@ -16,6 +16,7 @@ import lombok.Data;
 @Data
 @Table(name = "bus_type")
 public class BusType {
+
 	@Id
 	@Column(name = "type_name", length = 50)
 	private String typeName;
@@ -24,10 +25,6 @@ public class BusType {
 	@Column(nullable = false)
 	private BusCategory category;
 
-	@Column(nullable = false)
-	private int capacity;
-
 	@Column(nullable = false, precision = 15, scale = 2)
 	private BigDecimal price;
-
 }

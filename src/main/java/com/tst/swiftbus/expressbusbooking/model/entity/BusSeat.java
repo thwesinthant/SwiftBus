@@ -1,16 +1,11 @@
 package com.tst.swiftbus.expressbusbooking.model.entity;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
-import com.tst.swiftbus.expressbusbooking.model.entity.consts.SeatStatus;
 import com.tst.swiftbus.expressbusbooking.model.entity.embeddables.BusSeatPk;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
@@ -32,13 +27,6 @@ public class BusSeat {
 	@MapsId("busNo")
 	@JoinColumn(name = "bus_no", nullable = false)
 	private Bus bus;
-
-	@Enumerated(EnumType.STRING)
-	@Column(nullable = false)
-	private SeatStatus status = SeatStatus.AVAILABLE;
-
-	@Column(name = "hold_until")
-	private LocalDateTime holdUntil;
 
 	@OneToMany(mappedBy = "busSeat")
 	private List<BookedSeat> bookedSeats;

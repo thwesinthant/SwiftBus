@@ -45,9 +45,13 @@ public class BaseRepositoryImpl<T, ID> extends SimpleJpaRepository<T, ID> implem
 
 	@Override
 	public <R> Optional<R> searchOne(Function<CriteriaBuilder, CriteriaQuery<R>> queryFunc) {
+
 		var criteriaQuery = queryFunc.apply(em.getCriteriaBuilder());
 		var jpaQuery = em.createQuery(criteriaQuery);
-		return jpaQuery.getResultList().stream().findAny();
+
+		jpaQuery.setMaxResults(1);
+
+		return jpaQuery.getResultList().stream().findFirst();
 	}
 
 	@Override

@@ -6,6 +6,7 @@ import org.springframework.ui.ModelMap;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -85,25 +86,86 @@ public class AdminBusController {
 		}
 
 		try {
-
 			busService.createBus(form);
-
 			redirectAttributes.addFlashAttribute("successMessage", "Bus created successfully!");
-
 			return "redirect:/admin/bus";
-
 		} catch (Exception e) {
-
 			model.put("errorMessage", e.getMessage());
 			loadDropdownData(model);
-
 			return "admin/bus/create";
 		}
 	}
 
 	private void loadDropdownData(ModelMap model) {
-
 		model.put("busTypes", busTypeRepo.findAll());
 		model.put("busRoutes", busRouteRepo.findAll());
+	}
+
+	@GetMapping("/edit/{busNo}")
+	public String edit(@PathVariable String busNo, ModelMap model) {
+
+		Bus bus = busService.findBusByBusNo(busNo);
+
+		BusFormDTO form = new BusFormDTO();
+		form.setBusNo(bus.getBusNo());
+		form.setBusName(bus.getBusName());
+		form.setBusTypeName(bus.getBusType().getTypeName());
+		form.setCapacity(bus.getCapacity());
+		form.setRouteId(bus.getRoute().getRouteId());
+
+		model.put("form", form);
+		loadDropdownData(model);
+
+		return "admin/bus/edit";
+	}
+
+	@PostMapping("/edit/{busNo}")
+	public String update(@PathVariable String busNo, @Valid @ModelAttribute("form") BusFormDTO form,
+			BindingResult bindingResult, ModelMap model, RedirectAttributes redirectAttributes) {
+
+		if (bindingResult.hasErrors()) {
+			loadDropdownData(model);
+			return "admin/bus/edit";
+		}
+
+		try {
+			busService.updateBus(busNo, form);
+			redirectAttributes.addFlashAttribute("successMessage", "Bus updated successfully!");
+			return "redirect:/admin/bus";
+		} catch (Exception e) {
+			model.put("errorMessage", e.getMessage());
+			loadDropdownData(model);
+			return "admin/bus/edit";
+		}
+	}
+
+	@PostMapping("/deactivate/{busNo}")
+	public String deactivate(@PathVariable String busNo, RedirectAttributes redirectAttributes) {
+
+		try {
+			busService.deactivateBus(busNo);
+
+			redirectAttributes.addFlashAttribute("successMessage", "Bus deactivated successfully!");
+
+		} catch (Exception e) {
+			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+		}
+
+		return "redirect:/admin/bus";
+	}
+
+	@PostMapping("/activate/{busNo}")
+	public String activate(@PathVariable String busNo, RedirectAttributes redirectAttributes) {
+
+		try {
+			busService.activateBus(busNo);
+
+			redirectAttributes.addFlashAttribute("successMessage", "Bus activated successfully!");
+
+		} catch (Exception e) {
+			redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+		}
+
+		return "redirect:/admin/bus";
 	}
 }
