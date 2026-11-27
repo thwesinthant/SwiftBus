@@ -91,21 +91,19 @@ public class BusSearchService {
 	}
 
 	@Transactional(readOnly = true)
-	public Optional<BusSearchResultDTO> findByBusNo(String busNo) {
+	public Optional<BusSearchResultDTO> findByBusNoAndScheduleId(String busNo, Integer scheduleId) {
+
 		return repo.searchOne(cb -> {
 			var cq = cb.createQuery(BusSearchResultDTO.class);
 			var root = cq.from(Bus.class);
 
-			// Create the required joins
 			var schedule = root.join(Bus_.schedules, JoinType.INNER);
 			var busType = root.join(Bus_.busType, JoinType.INNER);
 
 			BusSearchResultDTO.select(cb, cq, root, schedule, busType);
 
-			cq.where(cb.and(cb.equal(root.get(Bus_.busNo), busNo), cb.isTrue(root.get(Bus_.active))));
-
-			// Return the earliest schedule if multiple schedules exist
-			cq.orderBy(cb.asc(schedule.get(BusSchedule_.departureTime)));
+			cq.where(cb.and(cb.equal(root.get(Bus_.busNo), busNo),
+					cb.equal(schedule.get(BusSchedule_.scheduleId), scheduleId), cb.isTrue(root.get(Bus_.active))));
 
 			return cq;
 		});

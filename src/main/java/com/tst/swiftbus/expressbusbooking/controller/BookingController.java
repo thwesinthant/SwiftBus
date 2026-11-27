@@ -86,10 +86,10 @@ public class BookingController {
 			return "redirect:/bus/booking/" + busNo + "?scheduleId=" + scheduleId;
 		}
 
-		var result = busSearchService.findByBusNo(busNo);
+		var result = busSearchService.findByBusNoAndScheduleId(busNo, scheduleId);
 
 		if (result.isEmpty()) {
-			redirectAttributes.addFlashAttribute("error", "The selected bus could not be found.");
+			redirectAttributes.addFlashAttribute("error", "The selected bus schedule could not be found.");
 
 			return "redirect:/bus";
 		}
@@ -196,10 +196,10 @@ public class BookingController {
 
 			long holdUntilEpochMillis = holdUntil.atZone(ZoneId.of("Asia/Yangon")).toInstant().toEpochMilli();
 
-			var result = busSearchService.findByBusNo(busNo);
+			var result = busSearchService.findByBusNoAndScheduleId(busNo, scheduleId);
 
 			if (result.isEmpty()) {
-				redirectAttributes.addFlashAttribute("error", "The selected bus could not be found.");
+				redirectAttributes.addFlashAttribute("error", "The selected bus schedule could not be found.");
 
 				return "redirect:/bus";
 			}

@@ -8,10 +8,17 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.tst.swiftbus.expressbusbooking.controller.dto.ScheduleSeatDTO;
 import com.tst.swiftbus.expressbusbooking.model.BaseRepository;
 import com.tst.swiftbus.expressbusbooking.model.entity.SeatHold;
 
 public interface SeatHoldRepo extends BaseRepository<SeatHold, Long> {
+
+	boolean existsByScheduleIdAndHoldUntilAfter(Integer scheduleId, LocalDateTime now);
+
+	@Modifying
+	@Query("DELETE FROM SeatHold h WHERE h.scheduleId = :scheduleId")
+	void deleteAllByScheduleId(@Param("scheduleId") Integer scheduleId);
 
 	@Query("""
 			SELECT h FROM SeatHold h
@@ -23,6 +30,21 @@ public interface SeatHoldRepo extends BaseRepository<SeatHold, Long> {
 			""")
 	List<SeatHold> findActiveHoldsForAccount(@Param("busNo") String busNo, @Param("scheduleId") Integer scheduleId,
 			@Param("accountId") Long accountId, @Param("seatNos") List<Integer> seatNos,
+			@Param("now") LocalDateTime now);
+
+	long countByScheduleIdAndHoldUntilAfter(Integer scheduleId, LocalDateTime now);
+
+	@Query("""
+			    SELECT new com.tst.swiftbus.expressbusbooking.controller.dto.ScheduleSeatDTO(
+			        h.scheduleId,
+			        h.busNo,
+			        h.seatNo
+			    )
+			    FROM SeatHold h
+			    WHERE h.scheduleId IN :scheduleIds
+			      AND h.holdUntil > :now
+			""")
+	List<ScheduleSeatDTO> findActiveSeatKeysByScheduleIds(@Param("scheduleIds") List<Integer> scheduleIds,
 			@Param("now") LocalDateTime now);
 
 	@Modifying

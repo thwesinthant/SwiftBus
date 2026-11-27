@@ -70,27 +70,23 @@ public class BusController {
 	}
 
 	@GetMapping("/booking/{busNo}")
-	public String booking(@PathVariable String busNo, @RequestParam(required = false) Integer scheduleId,
-			ModelMap model) {
+	public String booking(@PathVariable String busNo, @RequestParam Integer scheduleId, ModelMap model) {
 
-		// Find the bus.
-		var result = busSearchService.findByBusNo(busNo);
+		// Find the exact bus and schedule.
+		var result = busSearchService.findByBusNoAndScheduleId(busNo, scheduleId);
 
 		if (result.isEmpty()) {
-			model.put("errorMessage", "No bus found with number " + busNo);
+			model.put("errorMessage", "No schedule found for bus " + busNo + " with schedule ID " + scheduleId);
 			return "error";
 		}
 
 		model.put("result", result.get());
 
-		// Get the currently logged-in user's email.
 		String email = SecurityContextHolder.getContext().getAuthentication().getName();
 
-		// Find the member associated with that account.
 		Member member = memberRepo.findOneByAccountEmail(email)
 				.orElseThrow(() -> new AppBusinessException("Member not found for email: " + email));
 
-		// Get seat statuses for this bus, schedule, and current user.
 		List<SeatStatusDTO> seats = seatService.getSeatStatuses(busNo, scheduleId, member.getAccount().getId());
 
 		model.put("seats", seats);
